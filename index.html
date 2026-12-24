@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f1e7">
+    <meta name="description" content="La Petite Librairie : romans, bandes dessinées et histoires à découvrir.">
+    <meta property="og:title" content="La Petite Librairie">
+    <meta property="og:description" content="Romans et bandes dessinées : trouvez votre prochaine lecture.">
+    <meta property="og:type" content="website">
+    <title>La Petite Librairie</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="La Petite Librairie, accueil">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            <span>La Petite Librairie</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="/" aria-current="page">Accueil</a>
+            <a href="/rayons.html">Nos rayons</a>
+            <a href="/apropos.html">À propos</a>
+        </nav>
+        <form class="search-bar" role="search" action="/rayons.html" method="get">
+            <label class="sr-only" for="recherche">Rechercher un livre</label>
+            <input id="recherche" type="search" name="q" placeholder="Rechercher un livre">
+            <button type="submit" aria-label="Lancer la recherche"><span aria-hidden="true">&#9906;</span></button>
+        </form>
+    </header>
+    <main id="contenu">
+        <section class="hero" id="accueil">
+            <div class="hero-copy">
+                <p class="eyebrow">Le plaisir des pages, tout simplement</p>
+                <h1>Chaque livre ouvre<br>une <span>nouvelle aventure.</span></h1>
+                <p class="hero-description">
+                    Bienvenue dans votre librairie de quartier : un espace chaleureux
+                    pour lire, découvrir et trouver votre prochaine histoire préférée.
+                </p>
+                <a class="button button-primary" href="#rayons">Explorer nos rayons <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="hero-art image-skeleton">
+                <img
+                    class="book-pile"
+                    src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                    alt="Une pile de livres aux couvertures colorées"
+                    fetchpriority="high"
+                >
+            </div>
+        </section>
+
+        <section class="rayons section-wrap" id="rayons">
+            <div class="section-heading">
+                <h2>Nos rayons</h2>
+                <p>Romans et bandes dessinées : trouvez votre prochaine lecture.</p>
+            </div>
+            <div class="rayon-list">
+                <a class="rayon-row" href="/rayons.html#romans">
+                    <span class="rayon-number">01</span>
+                    <span class="rayon-details">
+                        <span class="rayon-title">Romans</span>
+                        <span class="rayon-description">Littérature, récits, polars et aventures.</span>
+                    </span>
+                    <span class="rayon-action">Découvrir <span aria-hidden="true">&rarr;</span></span>
+                </a>
+                <a class="rayon-row" href="/rayons.html#bandes-dessinees">
+                    <span class="rayon-number">02</span>
+                    <span class="rayon-details">
+                        <span class="rayon-title">Bandes dessinées</span>
+                        <span class="rayon-description">Des histoires en images, à lire et à partager.</span>
+                    </span>
+                    <span class="rayon-action">Découvrir <span aria-hidden="true">&rarr;</span></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="presentation" id="presentation">
+            <div class="presentation-inner">
+                <p class="eyebrow">Notre petite histoire</p>
+                <h2>Une librairie, mille façons de s'évader.</h2>
+                <p>
+                    La Petite Librairie est un lieu de rencontre pour les amoureux des livres.
+                    Prenez le temps de flâner, de feuilleter et de laisser votre curiosité
+                    vous guider vers votre prochaine lecture.
+                </p>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer" id="contact">
+        <a class="footer-brand" href="/">La Petite Librairie</a>
+        <p>Un lieu pour lire, rêver et découvrir.</p>
+        <small>&copy; <span data-current-year></span> La Petite Librairie. Tous droits réservés.</small>
+    </footer>
+</body>
+</html>

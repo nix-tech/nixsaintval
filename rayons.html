@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f1e7">
+    <meta name="description" content="Explorez les romans et les livres de La Petite Librairie.">
+    <meta property="og:title" content="Nos rayons — La Petite Librairie">
+    <meta property="og:description" content="Une sélection d'auteurs et d'autrices haïtiens à découvrir.">
+    <meta property="og:type" content="website">
+    <title>Nos rayons — La Petite Librairie</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="La Petite Librairie, accueil">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            <span>La Petite Librairie</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="/">Accueil</a>
+            <a href="/rayons.html" aria-current="page">Nos rayons</a>
+            <a href="/apropos.html">À propos</a>
+        </nav>
+        <form class="search-bar" role="search" action="/rayons.html" method="get">
+            <label class="sr-only" for="recherche">Rechercher un livre</label>
+            <input id="recherche" type="search" name="q" placeholder="Rechercher un livre">
+            <button type="submit" aria-label="Lancer la recherche"><span aria-hidden="true">&#9906;</span></button>
+        </form>
+    </header>
+    <main id="contenu">
+        <section class="page-banner">
+            <p class="eyebrow">À chacun son histoire</p>
+            <h1>Explorez nos <span>rayons.</span></h1>
+            <p>Deux univers pour découvrir des histoires, des idées et de nouvelles aventures.</p>
+        </section>
+
+        <section class="rayons section-wrap page-rayons">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Nos univers</p>
+                    <h2 data-results-heading>Choisissez votre prochaine lecture</h2>
+                </div>
+                <p data-results-message aria-live="polite">Une sélection d'auteurs et d'autrices haïtiens à découvrir.</p>
+            </div>
+            <div class="book-grid">
+                <article class="book-card" id="romans" tabindex="0" data-category="roman">
+                    <div class="book-cover-wrap image-skeleton">
+                        <img class="book-cover" src="https://covers.openlibrary.org/b/id/13642683-M.jpg?default=false" alt="Couverture de Le sang et la mer" loading="lazy" decoding="async">
+                        <span class="popularity-badge">Populaire</span>
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Le sang et la mer</h3>
+                        <p class="book-author">Gary Victor</p>
+                    </div>
+                </article>
+                <article class="book-card" tabindex="0" data-category="roman">
+                    <div class="book-cover-wrap image-skeleton">
+                        <img class="book-cover" src="https://covers.openlibrary.org/b/id/2136373-M.jpg?default=false" alt="Couverture de Compère Général Soleil" loading="lazy" decoding="async">
+                        <span class="popularity-badge">Populaire</span>
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Compère Général Soleil</h3>
+                        <p class="book-author">Jacques Stéphen Alexis</p>
+                    </div>
+                </article>
+                <article class="book-card" tabindex="0" data-category="roman">
+                    <div class="book-cover-wrap image-skeleton">
+                        <img class="book-cover" src="https://covers.openlibrary.org/b/id/12616041-M.jpg?default=false" alt="Couverture de Bain de lune" loading="lazy" decoding="async">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Bain de lune</h3>
+                        <p class="book-author">Yanick Lahens</p>
+                    </div>
+                </article>
+                <article class="book-card" tabindex="0" data-category="roman">
+                    <div class="book-cover-wrap image-skeleton">
+                        <img class="book-cover" src="https://covers.openlibrary.org/b/id/12830695-M.jpg?default=false" alt="Couverture de L'énigme du retour" loading="lazy" decoding="async">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">L'énigme du retour</h3>
+                        <p class="book-author">Dany Laferrière</p>
+                    </div>
+                </article>
+            </div>
+            <div class="empty-state" hidden>
+                <h3>Aucune lecture trouvée</h3>
+                <p>Essayez le nom d’un auteur, d’un titre ou recherchez « roman ».</p>
+                <a class="button button-primary" href="/rayons.html">Voir toutes les lectures</a>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer" id="contact">
+        <a class="footer-brand" href="/">La Petite Librairie</a>
+        <p>Un lieu pour lire, rêver et découvrir.</p>
+        <small>&copy; <span data-current-year></span> La Petite Librairie. Tous droits réservés.</small>
+    </footer>
+</body>
+</html>

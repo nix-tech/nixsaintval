@@ -1,48 +1,39 @@
 # La Petite Librairie
 
-Site vitrine PHP responsive pour une petite librairie proposant des romans et des bandes dessinées.
+Site vitrine responsive pour une librairie, réalisé en HTML, CSS et JavaScript. Le projet est configuré pour être publié comme site statique sur Vercel : il ne nécessite ni PHP, ni base de données, ni étape de compilation.
 
 ## Fonctionnalités
 
-- Page d'accueil avec présentation de la librairie
-- Navigation entre l'accueil, les rayons et la page À propos
+- Pages d'accueil, de rayons et de présentation
 - Recherche de livres par titre, auteur ou catégorie
-- Squelettes animés pendant le chargement des images
-- Gestion visuelle des erreurs de chargement d'image
-- Interface responsive adaptée aux mobiles
-- Navigation au clavier et états visibles avec `:focus-visible`
-- Support des préférences de réduction des animations
-- Balises SEO et métadonnées de partage de base
+- Squelettes de chargement et message de remplacement en cas d'image indisponible
+- Mise en page responsive, navigation au clavier et métadonnées SEO
 
-## Technologies
+## Développement local
 
-- PHP
-- HTML5
-- CSS3
-- JavaScript
-
-## Installation locale
-
-PHP 8 ou une version récente est recommandé.
-
-Depuis la racine du projet :
+Avec Python installé, lancer depuis la racine du projet :
 
 ```bash
-php -S localhost:8000
+python3 -m http.server 8000
 ```
 
-Puis ouvrir [http://localhost:8000](http://localhost:8000).
+Ouvrir ensuite <http://localhost:8000>. (Pour utiliser les URL sans extension configurées par Vercel, lancer `vercel dev` avec le CLI Vercel installé.)
 
-## Structure
+## Déploiement sur Vercel
 
-- `index.php` : accueil
-- `rayons.php` : catalogue et moteur de recherche
-- `apropos.php` : présentation de la librairie
-- `header.php` : en-tête, navigation et métadonnées
-- `footer.php` : pied de page
+1. Importer le dépôt Git dans Vercel et choisir le preset **Other**.
+2. Laisser la commande de build vide : le site est servi directement depuis la racine du dépôt.
+3. Vérifier que le dossier de sortie est la racine du projet (valeur par défaut), puis lancer le déploiement.
+
+`vercel.json` active les URL propres : par exemple, `/rayons.html` est accessible sous `/rayons`. Les fichiers PHP ont été remplacés par des pages HTML statiques ; Vercel n'a donc pas besoin d'interpréter de PHP.
+
+## Fichiers principaux
+
+- `index.html` : page d'accueil
+- `rayons.html` : catalogue et recherche
+- `apropos.html` : présentation de la librairie
 - `style.css` : charte graphique et mise en page responsive
-- `script.js` : états de chargement des images
+- `script.js` : recherche, année du pied de page et états de chargement d'images
+- `vercel.json` : configuration des URL propres
 
-## Personnalisation
-
-Les couleurs principales sont définies dans `style.css` avec les variables CSS de `:root`. Le catalogue affiché sur `rayons.php` peut être modifié dans le tableau `$books`.
+Modifiez les cartes HTML de `rayons.html` pour mettre à jour le catalogue. Les couleurs de la charte se trouvent dans les variables CSS de `:root` dans `style.css`.
