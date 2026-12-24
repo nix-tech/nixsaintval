@@ -66,18 +66,18 @@ if (!client) {
     setStatus(window.librarySupabaseError || 'Supabase est indisponible.', true);
     form.hidden = true;
 } else {
-    client.auth.getUser().then(async ({ data, error }) => {
+    client.auth.getSession().then(async ({ data, error }) => {
         if (error) {
             setStatus(`Impossible de vérifier la session : ${error.message}`, true);
             return;
         }
-        if (!data.user) {
+        if (!data.session) {
             setStatus('Connectez-vous pour participer au salon de lecture.');
             form.hidden = true;
             return;
         }
 
-        currentUser = data.user;
+        currentUser = data.session.user;
         signOutButton.hidden = false;
         form.hidden = false;
         document.querySelector('.chat-signin-hint').hidden = true;

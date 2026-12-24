@@ -2,6 +2,15 @@ const client = window.librarySupabaseClient;
 const status = document.querySelector('[data-admin-status]');
 const dashboard = document.querySelector('[data-admin-dashboard]');
 const signOutButton = document.querySelector('[data-sign-out]');
+const loginLink = document.querySelector('[data-admin-login]');
+const pageNames = {
+    '/': 'Accueil',
+    '/rayons': 'Nos rayons',
+    '/apropos': 'À propos',
+    '/connexion': 'Connexion',
+    '/chat': 'Salon lecture',
+    '/admin': 'Administration',
+};
 
 const setStatus = (message, isError = false) => {
     status.textContent = message;
@@ -14,27 +23,40 @@ const setCount = (selector, count) => {
 };
 
 const showEvents = (events) => {
-    const list = document.querySelector('[data-recent-events]');
-    list.replaceChildren();
+    const tableBody = document.querySelector('[data-recent-events]');
+    tableBody.replaceChildren();
+    document.querySelector('[data-recent-count]').textContent = `${events.length} ${events.length === 1 ? 'entrée' : 'entrées'}`;
 
     if (events.length === 0) {
-        const empty = document.createElement('li');
+        const row = document.createElement('tr');
+        const empty = document.createElement('td');
+        empty.colSpan = 3;
+        empty.className = 'activity-empty';
         empty.textContent = 'Aucune activité enregistrée pour le moment.';
-        list.append(empty);
+        row.append(empty);
+        tableBody.append(row);
         return;
     }
 
     events.forEach((event) => {
-        const item = document.createElement('li');
-        const title = document.createElement('strong');
-        title.textContent = event.event_type === 'search' ? 'Recherche' : 'Visite';
-        const detail = document.createElement('span');
-        detail.textContent = `${event.page} · ${new Intl.DateTimeFormat('fr-CA', {
+        const row = document.createElement('tr');
+        const typeCell = document.createElement('td');
+        const typeBadge = document.createElement('span');
+        typeBadge.className = `activity-badge ${event.event_type === 'search' ? 'is-search' : 'is-visit'}`;
+        typeBadge.textContent = event.event_type === 'search' ? 'Recherche' : 'Visite';
+        typeCell.append(typeBadge);
+
+        const pageCell = document.createElement('td');
+        pageCell.textContent = pageNames[event.page] || event.page;
+
+        const dateCell = document.createElement('td');
+        dateCell.className = 'activity-date';
+        dateCell.textContent = new Intl.DateTimeFormat('fr-CA', {
             dateStyle: 'medium',
             timeStyle: 'short',
-        }).format(new Date(event.created_at))}`;
-        item.append(title, detail);
-        list.append(item);
+        }).format(new Date(event.created_at));
+        row.append(typeCell, pageCell, dateCell);
+        tableBody.append(row);
     });
 };
 
@@ -66,20 +88,22 @@ const loadDashboard = async () => {
 if (!client) {
     setStatus(window.librarySupabaseError || 'Supabase est indisponible.', true);
 } else {
-    client.auth.getUser().then(async ({ data, error }) => {
+    client.auth.getSession().then(async ({ data, error }) => {
         if (error) {
             setStatus(`Impossible de vérifier la session : ${error.message}`, true);
             return;
         }
-        if (!data.user) {
+        if (!data.session) {
             setStatus('Connectez-vous avec un compte administrateur pour consulter ce tableau de bord.');
+            loginLink.hidden = false;
             return;
         }
 
+        signOutButton.hidden = false;
         const profile = await client
             .from('profiles')
             .select('role')
-            .eq('id', data.user.id)
+            .eq('id', data.session.user.id)
             .maybeSingle();
 
         if (profile.error) {
@@ -91,7 +115,6 @@ if (!client) {
             return;
         }
 
-        signOutButton.hidden = false;
         await loadDashboard();
     });
 

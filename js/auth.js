@@ -3,6 +3,7 @@ const status = document.querySelector('[data-auth-status]');
 const displayNameField = document.querySelector('#display-name-field');
 const displayNameInput = document.querySelector('#display-name');
 const submitButton = document.querySelector('#auth-submit');
+const submitCaption = document.querySelector('[data-submit-caption]');
 const modeButton = document.querySelector('[data-auth-mode]');
 const passwordInput = document.querySelector('#password');
 const client = window.librarySupabaseClient;
@@ -19,6 +20,9 @@ const setSubmitting = (isSubmitting, label) => {
     submitButton.classList.toggle('is-loading', isSubmitting);
     submitButton.setAttribute('aria-busy', String(isSubmitting));
     submitButton.querySelector('[data-submit-label]').textContent = label;
+    submitCaption.textContent = isSubmitting
+        ? mode === 'signup' ? 'Création sécurisée en cours' : 'Vérification de vos identifiants'
+        : mode === 'signup' ? 'Créer mon espace lecteur' : 'Accéder à mon espace lecteur';
 };
 
 const redirectSignedInUser = async (user) => {
@@ -61,7 +65,7 @@ if (!client) {
         const signingUp = mode === 'signup';
         displayNameField.hidden = !signingUp;
         displayNameInput.required = signingUp;
-        submitButton.querySelector('[data-submit-label]').textContent = signingUp ? 'Créer mon compte' : 'Se connecter';
+        setSubmitting(false, signingUp ? 'Créer mon compte' : 'Se connecter');
         modeButton.textContent = signingUp ? 'J’ai déjà un compte' : 'Créer un compte';
         passwordInput.autocomplete = signingUp ? 'new-password' : 'current-password';
         setStatus('');
