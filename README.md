@@ -1,39 +1,59 @@
 # La Petite Librairie
 
-Site vitrine responsive pour une librairie, réalisé en HTML, CSS et JavaScript. Le projet est configuré pour être publié comme site statique sur Vercel : il ne nécessite ni PHP, ni base de données, ni étape de compilation.
+Site responsive statique pour une librairie, déployable sur Vercel. L’interface est en HTML, CSS et JavaScript ; Supabase fournit les comptes lecteurs, le salon de discussion en temps réel et les données du tableau de bord.
+
+## Pages
+
+- `index.html` : accueil
+- `rayons.html` : catalogue et recherche
+- `apropos.html` : présentation de la librairie
+- `connexion.html` : inscription et connexion
+- `chat.html` : conversation réservée aux lecteurs connectés
+- `admin.html` : indicateurs et journal d’activité réservés aux administrateurs
 
 ## Fonctionnalités
 
-- Pages d'accueil, de rayons et de présentation
-- Recherche de livres par titre, auteur ou catégorie
-- Squelettes de chargement et message de remplacement en cas d'image indisponible
-- Mise en page responsive, navigation au clavier et métadonnées SEO
+- Indicateur circulaire animé pendant la connexion et l’inscription
+- Chat temps réel et tableau de bord avec contrôle d’accès par rôle
+
+## Configuration Supabase
+
+1. Créez un projet Supabase.
+2. Dans **SQL Editor**, exécutez [`supabase/schema.sql`](./supabase/schema.sql). Le script crée les profils, les messages, les événements du site, les politiques RLS et le déclencheur qui crée un profil lors d’une inscription.
+3. Dans **Project Settings → API**, copiez l’URL du projet et sa clé publique (**publishable** ou ancienne clé **anon**). Remplacez les deux valeurs de [`supabase-config.js`](./supabase-config.js).
+4. Dans **Authentication → URL Configuration**, définissez l’URL du site et autorisez la redirection vers `/connexion` sur le domaine Vercel ainsi que `http://localhost:8000/connexion.html` en local.
+5. Inscrivez votre compte, puis promouvez-le administrateur depuis le SQL Editor en remplaçant l’adresse :
+
+   ```sql
+   update public.profiles
+   set role = 'admin'
+   where id = (
+       select id
+       from auth.users
+       where email = 'admin@example.com'
+   );
+   ```
+
+Ne mettez jamais une clé **service_role** ou une clé secrète dans le code du navigateur. La clé publique est conçue pour être visible ; les politiques RLS du schéma limitent les opérations permises. Les visiteurs peuvent créer un compte, mais seul un administrateur attribué depuis Supabase peut ouvrir le tableau de bord.
+
+Le chat est commun aux lecteurs connectés. L’administrateur voit le nombre de comptes, les consultations de pages, les recherches, les messages et les dernières activités sur `/admin`. Le journal conserve la page et l’heure, pas les mots recherchés. Les événements de visite sont envoyés depuis le navigateur et donnent des indicateurs approximatifs, pas une mesure antifraude.
+
+## Déploiement Vercel
+
+Importer le dépôt dans Vercel avec le preset **Other**. Aucun build n’est nécessaire : le site est servi depuis la racine du dépôt. `vercel.json` active les URL propres, par exemple `/chat` pour `chat.html`.
+
+Le SDK Supabase est chargé depuis jsDelivr ; le navigateur doit donc avoir accès à Internet pour les comptes, le chat et les statistiques.
 
 ## Développement local
 
-Avec Python installé, lancer depuis la racine du projet :
+Depuis la racine du projet :
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Ouvrir ensuite <http://localhost:8000>. (Pour utiliser les URL sans extension configurées par Vercel, lancer `vercel dev` avec le CLI Vercel installé.)
+Ouvrir <http://localhost:8000>. Le serveur et le navigateur doivent avoir accès à Internet pour joindre Supabase.
 
-## Déploiement sur Vercel
+## Personnalisation
 
-1. Importer le dépôt Git dans Vercel et choisir le preset **Other**.
-2. Laisser la commande de build vide : le site est servi directement depuis la racine du dépôt.
-3. Vérifier que le dossier de sortie est la racine du projet (valeur par défaut), puis lancer le déploiement.
-
-`vercel.json` active les URL propres : par exemple, `/rayons.html` est accessible sous `/rayons`. Les fichiers PHP ont été remplacés par des pages HTML statiques ; Vercel n'a donc pas besoin d'interpréter de PHP.
-
-## Fichiers principaux
-
-- `index.html` : page d'accueil
-- `rayons.html` : catalogue et recherche
-- `apropos.html` : présentation de la librairie
-- `style.css` : charte graphique et mise en page responsive
-- `script.js` : recherche, année du pied de page et états de chargement d'images
-- `vercel.json` : configuration des URL propres
-
-Modifiez les cartes HTML de `rayons.html` pour mettre à jour le catalogue. Les couleurs de la charte se trouvent dans les variables CSS de `:root` dans `style.css`.
+Les livres sont décrits dans les cartes de `rayons.html`. Les couleurs et les composants des formulaires, du chat et du tableau de bord sont dans `style.css`. La logique d’authentification, de discussion et d’administration se trouve dans `js/`.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f1e7">
+    <meta name="description" content="Un salon de discussion pour les lecteurs de La Petite Librairie.">
+    <title>Salon lecture — La Petite Librairie</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
+    <script src="/supabase-config.js" defer></script>
+    <script src="/js/supabase-client.js" defer></script>
+    <script src="/js/activity.js" defer></script>
+    <script src="/js/chat.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="La Petite Librairie, accueil">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            <span>La Petite Librairie</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="/">Accueil</a>
+            <a href="/rayons.html">Nos rayons</a>
+            <a href="/apropos.html">À propos</a>
+            <a href="/chat.html" aria-current="page">Salon lecture</a>
+            <a href="/connexion.html">Connexion</a>
+        </nav>
+        <form class="search-bar" role="search" action="/rayons.html" method="get">
+            <label class="sr-only" for="recherche">Rechercher un livre</label>
+            <input id="recherche" type="search" name="q" placeholder="Rechercher un livre">
+            <button type="submit" aria-label="Lancer la recherche"><span aria-hidden="true">&#9906;</span></button>
+        </form>
+    </header>
+    <main id="contenu">
+        <section class="page-banner">
+            <p class="eyebrow">Entre lecteurs</p>
+            <h1>Le salon de <span>lecture.</span></h1>
+            <p>Partagez vos coups de cœur et échangez autour de vos lectures.</p>
+        </section>
+        <section class="chat-section section-wrap">
+            <div class="chat-heading">
+                <div>
+                    <p class="eyebrow">Conversation publique</p>
+                    <h2>La communauté des lecteurs</h2>
+                </div>
+                <button class="button button-secondary" type="button" data-sign-out hidden>Se déconnecter</button>
+            </div>
+            <div class="app-panel chat-panel">
+                <p class="app-notice" data-chat-status role="status">Vérification de votre session…</p>
+                <ol class="chat-messages" id="chat-messages" aria-label="Messages récents" aria-live="polite"></ol>
+                <form class="app-form chat-form" id="chat-form" hidden>
+                    <label class="form-field" for="chat-message">
+                        <span>Votre message</span>
+                        <textarea id="chat-message" name="content" rows="3" maxlength="1000" placeholder="Partagez une idée de lecture…" required></textarea>
+                    </label>
+                    <div class="chat-form-footer">
+                        <span>Maximum 1 000 caractères</span>
+                        <button class="button button-primary" id="chat-send" type="submit">Envoyer <span aria-hidden="true">&rarr;</span></button>
+                    </div>
+                </form>
+                <p class="chat-signin-hint">Pas encore de compte ? <a href="/connexion.html">Connectez-vous ou inscrivez-vous</a> pour participer.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <a class="footer-brand" href="/">La Petite Librairie</a>
+        <p>Un lieu pour lire, rêver et découvrir.</p>
+        <small>&copy; <span data-current-year></span> La Petite Librairie. Tous droits réservés.</small>
+    </footer>
+</body>
+</html>

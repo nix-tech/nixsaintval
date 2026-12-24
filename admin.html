@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f1e7">
+    <meta name="description" content="Tableau de bord privé de La Petite Librairie.">
+    <title>Administration — La Petite Librairie</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
+    <script src="/supabase-config.js" defer></script>
+    <script src="/js/supabase-client.js" defer></script>
+    <script src="/js/activity.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="La Petite Librairie, accueil">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            <span>La Petite Librairie</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="/">Accueil</a>
+            <a href="/rayons.html">Nos rayons</a>
+            <a href="/apropos.html">À propos</a>
+            <a href="/chat.html">Salon lecture</a>
+            <a href="/connexion.html">Connexion</a>
+        </nav>
+        <form class="search-bar" role="search" action="/rayons.html" method="get">
+            <label class="sr-only" for="recherche">Rechercher un livre</label>
+            <input id="recherche" type="search" name="q" placeholder="Rechercher un livre">
+            <button type="submit" aria-label="Lancer la recherche"><span aria-hidden="true">&#9906;</span></button>
+        </form>
+    </header>
+    <main id="contenu">
+        <section class="page-banner">
+            <p class="eyebrow">Espace privé</p>
+            <h1>Tableau de <span>bord.</span></h1>
+            <p>Un aperçu de l’activité de la librairie et de sa communauté.</p>
+        </section>
+        <section class="admin-section section-wrap">
+            <div class="admin-toolbar">
+                <p class="app-notice" data-admin-status role="status">Vérification des droits…</p>
+                <button class="button button-secondary" type="button" data-sign-out hidden>Se déconnecter</button>
+            </div>
+            <div data-admin-dashboard hidden>
+                <div class="admin-metrics">
+                    <article class="app-panel metric-card">
+                        <span>Comptes lecteurs</span>
+                        <strong data-count-users>—</strong>
+                    </article>
+                    <article class="app-panel metric-card">
+                        <span>Pages consultées</span>
+                        <strong data-count-visits>—</strong>
+                    </article>
+                    <article class="app-panel metric-card">
+                        <span>Recherches</span>
+                        <strong data-count-searches>—</strong>
+                    </article>
+                    <article class="app-panel metric-card">
+                        <span>Messages du salon</span>
+                        <strong data-count-messages>—</strong>
+                    </article>
+                </div>
+                <section class="app-panel activity-panel">
+                    <p class="eyebrow">Journal récent</p>
+                    <h2>Activité du site</h2>
+                    <p class="app-intro">Les activités enregistrent la page et l’heure, jamais le texte des recherches.</p>
+                    <ol class="activity-list" data-recent-events></ol>
+                </section>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <a class="footer-brand" href="/">La Petite Librairie</a>
+        <p>Un lieu pour lire, rêver et découvrir.</p>
+        <small>&copy; <span data-current-year></span> La Petite Librairie. Tous droits réservés.</small>
+    </footer>
+</body>
+</html>

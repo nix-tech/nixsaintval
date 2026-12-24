@@ -11,6 +11,10 @@
     <title>La Petite Librairie</title>
     <link rel="stylesheet" href="/style.css">
     <script src="/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
+    <script src="/supabase-config.js" defer></script>
+    <script src="/js/supabase-client.js" defer></script>
+    <script src="/js/activity.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -23,6 +27,8 @@
             <a href="/" aria-current="page">Accueil</a>
             <a href="/rayons.html">Nos rayons</a>
             <a href="/apropos.html">À propos</a>
+            <a href="/chat.html">Salon lecture</a>
+            <a href="/connexion.html">Connexion</a>
         </nav>
         <form class="search-bar" role="search" action="/rayons.html" method="get">
             <label class="sr-only" for="recherche">Rechercher un livre</label>

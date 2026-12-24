@@ -1,3 +1,74 @@
+const pageLoader = document.createElement('div');
+const loaderStartedAt = Date.now();
+let loaderDismissed = false;
+
+pageLoader.className = 'page-loader';
+pageLoader.setAttribute('aria-hidden', 'true');
+pageLoader.innerHTML = `
+    <div class="page-loader-inner">
+        <div class="page-loader-header">
+            <span class="loading-shape loading-brand"></span>
+            <span class="loading-shape loading-nav"></span>
+            <span class="loading-shape loading-search"></span>
+        </div>
+        <div class="page-loader-hero">
+            <div class="page-loader-copy">
+                <span class="loading-shape loading-eyebrow"></span>
+                <span class="loading-shape loading-title"></span>
+                <span class="loading-shape loading-title loading-title-short"></span>
+                <span class="loading-shape loading-description"></span>
+                <span class="loading-shape loading-description loading-description-short"></span>
+                <span class="loading-shape loading-button"></span>
+            </div>
+            <span class="loading-shape loading-visual"></span>
+        </div>
+        <div class="page-loader-section">
+            <span class="loading-shape loading-heading"></span>
+            <span class="loading-shape loading-row"></span>
+            <span class="loading-shape loading-row"></span>
+        </div>
+    </div>
+`;
+document.body.append(pageLoader);
+
+const dismissPageLoader = () => {
+    if (loaderDismissed) {
+        return;
+    }
+
+    loaderDismissed = true;
+    const remaining = Math.max(0, 320 - (Date.now() - loaderStartedAt));
+
+    window.setTimeout(() => {
+        pageLoader.classList.add('is-hidden');
+        window.setTimeout(() => pageLoader.remove(), 300);
+    }, remaining);
+};
+
+window.addEventListener('load', dismissPageLoader, { once: true });
+window.setTimeout(dismissPageLoader, 1200);
+if (document.readyState === 'complete') {
+    dismissPageLoader();
+}
+
+document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) {
+        return;
+    }
+
+    const control = event.target.closest('button, a.button, .site-nav a, .rayon-row');
+    if (!control || control.hasAttribute('disabled')) {
+        return;
+    }
+
+    control.classList.remove('is-clicking');
+    void control.offsetWidth;
+    control.classList.add('is-clicking');
+    control.addEventListener('animationend', () => {
+        control.classList.remove('is-clicking');
+    }, { once: true });
+});
+
 document.querySelectorAll('.image-skeleton').forEach((skeleton) => {
     const image = skeleton.querySelector('img');
 

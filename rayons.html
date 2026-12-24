@@ -11,6 +11,10 @@
     <title>Nos rayons — La Petite Librairie</title>
     <link rel="stylesheet" href="/style.css">
     <script src="/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
+    <script src="/supabase-config.js" defer></script>
+    <script src="/js/supabase-client.js" defer></script>
+    <script src="/js/activity.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -23,6 +27,8 @@
             <a href="/">Accueil</a>
             <a href="/rayons.html" aria-current="page">Nos rayons</a>
             <a href="/apropos.html">À propos</a>
+            <a href="/chat.html">Salon lecture</a>
+            <a href="/connexion.html">Connexion</a>
         </nav>
         <form class="search-bar" role="search" action="/rayons.html" method="get">
             <label class="sr-only" for="recherche">Rechercher un livre</label>
@@ -84,10 +90,53 @@
                         <p class="book-author">Dany Laferrière</p>
                     </div>
                 </article>
+                <article class="book-card" tabindex="0" data-category="roman">
+                    <div class="book-cover-wrap image-skeleton">
+                        <img class="book-cover" src="https://covers.openlibrary.org/b/id/275191-M.jpg?default=false" alt="Couverture de Gouverneurs de la rosée" loading="lazy" decoding="async">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Gouverneurs de la rosée</h3>
+                        <p class="book-author">Jacques Roumain</p>
+                    </div>
+                </article>
+                <article class="book-card" tabindex="0" data-category="roman">
+                    <div class="book-cover-wrap image-skeleton">
+                        <img class="book-cover" src="https://covers.openlibrary.org/b/id/6306317-M.jpg?default=false" alt="Couverture de Amour, colère et folie" loading="lazy" decoding="async">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Amour, colère et folie</h3>
+                        <p class="book-author">Marie Vieux-Chauvet</p>
+                    </div>
+                </article>
+                <article class="book-card" tabindex="0" data-category="roman">
+                    <div class="book-cover-wrap image-skeleton">
+                        <img class="book-cover" src="https://covers.openlibrary.org/b/id/969730-M.jpg?default=false" alt="Couverture de Hadriana dans tous mes rêves" loading="lazy" decoding="async">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Hadriana dans tous mes rêves</h3>
+                        <p class="book-author">René Depestre</p>
+                    </div>
+                </article>
+                <article class="book-card" tabindex="0" data-category="roman">
+                    <div class="book-cover-wrap image-skeleton">
+                        <img class="book-cover" src="https://covers.openlibrary.org/b/id/7934733-M.jpg?default=false" alt="Couverture de L'espace d'un cillement" loading="lazy" decoding="async">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">L'espace d'un cillement</h3>
+                        <p class="book-author">Jacques Stéphen Alexis</p>
+                    </div>
+                </article>
             </div>
-            <div class="empty-state" hidden>
-                <h3>Aucune lecture trouvée</h3>
-                <p>Essayez le nom d’un auteur, d’un titre ou recherchez « roman ».</p>
+            <div class="empty-state" role="status" hidden>
+                <svg class="empty-state-illustration" viewBox="0 0 160 120" aria-hidden="true">
+                    <path d="M25 35c18-8 35-6 55 5v55c-20-11-37-13-55-5V35Z" />
+                    <path d="M135 35c-18-8-35-6-55 5v55c20-11 37-13 55-5V35Z" />
+                    <path d="M38 49c10-3 19-2 29 2M38 61c10-3 19-2 29 2M122 49c-10-3-19-2-29 2M122 61c-10-3-19-2-29 2" />
+                    <circle cx="112" cy="31" r="17" />
+                    <path d="m124 43 14 14M104 31h16M112 23v16" />
+                </svg>
+                <h3>Aucun livre trouvé</h3>
+                <p>On n’a pas trouvé de livre correspondant à votre recherche. Essayez un autre titre ou auteur.</p>
                 <a class="button button-primary" href="/rayons.html">Voir toutes les lectures</a>
             </div>
         </section>

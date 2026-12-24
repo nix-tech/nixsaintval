@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f1e7">
+    <meta name="description" content="Connectez-vous ou créez votre compte lecteur à La Petite Librairie.">
+    <title>Connexion — La Petite Librairie</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
+    <script src="/supabase-config.js" defer></script>
+    <script src="/js/supabase-client.js" defer></script>
+    <script src="/js/activity.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="La Petite Librairie, accueil">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            <span>La Petite Librairie</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="/">Accueil</a>
+            <a href="/rayons.html">Nos rayons</a>
+            <a href="/apropos.html">À propos</a>
+            <a href="/chat.html">Salon lecture</a>
+            <a href="/connexion.html" aria-current="page">Connexion</a>
+        </nav>
+        <form class="search-bar" role="search" action="/rayons.html" method="get">
+            <label class="sr-only" for="recherche">Rechercher un livre</label>
+            <input id="recherche" type="search" name="q" placeholder="Rechercher un livre">
+            <button type="submit" aria-label="Lancer la recherche"><span aria-hidden="true">&#9906;</span></button>
+        </form>
+    </header>
+    <main id="contenu">
+        <section class="page-banner">
+            <p class="eyebrow">Votre coin lecture</p>
+            <h1>Bienvenue parmi <span>nous.</span></h1>
+            <p>Créez un compte pour rejoindre la conversation entre lecteurs.</p>
+        </section>
+        <section class="auth-section section-wrap">
+            <div class="app-panel auth-panel">
+                <p class="eyebrow">Espace lecteur</p>
+                <h2>Se connecter</h2>
+                <p class="app-intro">Retrouvez les lecteurs et partagez vos découvertes littéraires.</p>
+                <p class="app-notice" data-auth-status role="status" hidden></p>
+                <form id="auth-form" class="app-form">
+                    <label class="form-field" id="display-name-field" hidden>
+                        <span>Nom affiché</span>
+                        <input id="display-name" name="display_name" type="text" minlength="2" maxlength="40" autocomplete="nickname">
+                    </label>
+                    <label class="form-field">
+                        <span>Adresse courriel</span>
+                        <input name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label class="form-field">
+                        <span>Mot de passe</span>
+                        <input id="password" name="password" type="password" minlength="8" autocomplete="current-password" required>
+                    </label>
+                    <button class="button button-primary" id="auth-submit" type="submit" aria-busy="false">
+                        <span data-submit-label>Se connecter</span>
+                        <span class="auth-spinner" aria-hidden="true"></span>
+                        <span class="button-arrow" aria-hidden="true">&rarr;</span>
+                    </button>
+                </form>
+                <button class="text-button" type="button" data-auth-mode>Créer un compte</button>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <a class="footer-brand" href="/">La Petite Librairie</a>
+        <p>Un lieu pour lire, rêver et découvrir.</p>
+        <small>&copy; <span data-current-year></span> La Petite Librairie. Tous droits réservés.</small>
+    </footer>
+</body>
+</html>
